@@ -14,7 +14,9 @@ export class FooterComponent implements OnInit {
     itunes:'https://music.apple.com/gr/artist/jimmy-li/1247695157',
     deezer:'https://www.deezer.com/us/artist/78864562',
     soundcloud:'https://soundcloud.com/user-191606160',
-    bandcamp:'jimmyli.bandcamp.com'
+    bandcamp:'jimmyli.bandcamp.com',
+    
+    discogs:'https://www.discogs.com/artist/14278564-Dimitris-Lysandros'
   };
 
 

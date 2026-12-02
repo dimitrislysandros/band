@@ -29,16 +29,35 @@
       padding: 2vh;
       font-display: auto;
       font-family: "DELIRIUM_NEON", Courier, monospace !important;
+      img {
+        width: 5vh;
+        height: 5vh;
+      }
+      .discogs-icon {
+        width: 5vh;
+        height: 5vh;
+        display: inline-block;
+        vertical-align: middle;
+        object-fit: contain;
+        // Tint the black PNG icon to match #CF3526 on dark backgrounds
+        filter: brightness(0) saturate(100%) invert(25%) sepia(90%) saturate(1500%) hue-rotate(340.8deg) brightness(96%) contrast(99.6%);
+      }
+      &:hover {
+        color: white;
+        .discogs-icon {
+          filter: brightness(0) invert(1);
+        }
+      }
       :hover {
-      color: white;
-    }
+        color: white;
+      }
     }
   }
   .navbar-form.navbar-center {
     float: none;
     text-align: center;
   }
-  i {
+  i,img {
     color: #CF3526;
   }
 }
@@ -61,6 +80,11 @@
           padding: 4vh;
           font-display: auto;
           font-family: "DELIRIUM_NEON", Courier, monospace !important;
+          img,
+          .discogs-icon {
+            width: 4vh;
+            height: 4vh;
+          }
           :hover{
             color:white;
           }

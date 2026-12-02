@@ -7,7 +7,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class FooterRightComponent implements OnInit {
 urls = {
-    spotify:'https://open.spotify.com/artist/2i8mfaUGxOjEhbYBfBExgI?si=dx_5zHnPQY6_u44Ahm8HIQ',
+    spotify:'https://open.spotify.com/artist/2i8mfaUGxOjEhbYBfBExgI?si=_zmgrD4yQ22x9uoiWyWIXg',
     youtube:'https://www.youtube.com/channel/UCz2Nk9-tdoRRMHD8vlqu2Qg',
     apple:'https://music.apple.com/us/artist/jimmy-li/1247695157',
     instagram:'https://www.instagram.com/jimmy.li.music/',
