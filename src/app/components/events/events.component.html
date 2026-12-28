@@ -1,6 +1,6 @@
 
   <div class="container" id="events">
-    <h1>GIGS</h1>
+    <h1>{{ gigsTitle }}</h1>
 
   
 <!--   
@@ -52,13 +52,13 @@
 
 	
   <script charset="utf-8" src="https://widgetv3.bandsintown.com/main.min.js"></script>
-  <a class="bit-widget-initializer"
+  <a *ngIf="widgetReady" class="bit-widget-initializer"
     
 	data-artist-name="id_15638788"
 	
 	data-background-color="rgba(0,0,0,1)"
 	data-separator-color="rgba(255,255,255,1)"
-	data-text-color="rgba(207,53,38,1)"
+	[attr.data-text-color]="primaryColorRgba"
 	data-font="Arial Black"
 	data-display-details="true"
 	data-display-lineup="true"
@@ -70,28 +70,28 @@
 	data-event-ticket-text="TICKETS"
 	data-event-ticket-icon="true"
 	data-event-ticket-cta-text-color="rgba(255,255,255,1)"
-	data-event-ticket-cta-bg-color="rgba(207,53,38,1)"
+	[attr.data-event-ticket-cta-bg-color]="primaryColorRgba"
 	data-event-ticket-cta-border-width="1px"
 	data-event-ticket-cta-border-radius="10px"
 	
-	data-sold-out-button-text-color="rgba(207,53,38,1)"
+	[attr.data-sold-out-button-text-color]="primaryColorRgba"
 	data-sold-out-button-background-color="rgba(255,255,255,1)"
 	data-event-rsvp-position="left"
 	data-event-rsvp-cta-size="medium"
 	data-event-rsvp-only-show-icon="true"
 	data-event-rsvp-text="REMIND ME"
-	data-event-rsvp-cta-text-color="rgba(207,53,38,1)"
+	[attr.data-event-rsvp-cta-text-color]="primaryColorRgba"
 	data-follow-section-position="top"
 	data-follow-section-alignment="center"
 	data-follow-section-cta-text="FOLLOW"
 	data-follow-section-cta-text-color="rgba(255,255,255,1)"
-	data-follow-section-cta-bg-color="rgba(207,53,38,1)"
+	[attr.data-follow-section-cta-bg-color]="primaryColorRgba"
 	data-play-my-city-position="bottom"
 	data-play-my-city-alignment="center"
 	data-play-my-city-cta-text-color="rgba(255,255,255,1)"
-	data-play-my-city-cta-bg-color="rgba(207,53,38,1)"
+	[attr.data-play-my-city-cta-bg-color]="primaryColorRgba"
 	data-app-id="f429f6a9dc5db956166c9dbc2abfcc06"
-	data-bit-logo-color="rgba(207,53,38,1)"
+	[attr.data-bit-logo-color]="primaryColorRgba"
 	
     ></a>
 

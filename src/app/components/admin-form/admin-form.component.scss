@@ -1,23 +1,222 @@
-h3{
-    font-size: 10vh;
-    font-family: 'DELIRIUM';
+.admin-wrapper {
+  text-align: left;
+  padding: 1.5rem 1rem 4rem;
+  max-width: 1100px;
+  color: #f5f5f5;
+  font-family: "Roboto", sans-serif;
+  box-sizing: border-box;
 }
-input{
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 2vh;
-}
-label{
-    font-size: 2vh;
-    
-    font-family: 'Courier New', Courier, monospace;
-}
-.row{
-    text-align: right;
-    max-width: 90%;
-    position: relative;
-    right:0;
 
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
-.btn {
-    font-size: 6vh;
+
+.admin-title {
+  font-family: "DELIRIUM", Courier, monospace;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: var(--red-main, #cf3526);
+  margin: 0;
+  line-height: 1;
+}
+
+.admin-back-btn {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.95rem;
+}
+
+.admin-card {
+  background: rgba(15, 16, 22, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-card h2 {
+  font-family: "DELIRIUM", Courier, monospace;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--red-main, #cf3526);
+  margin: 0 0 0.5rem;
+  line-height: 1.05;
+}
+
+.subsection-title {
+  font-family: "Roboto", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e5e5e5;
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-hint {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.9rem;
+  color: #cfcfcf;
+  margin: 0;
+}
+
+.form-label {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #dcdcdc;
+  margin-bottom: 0.25rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.form-control {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.9rem;
+  background-color: #1f2128;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.form-control:focus {
+  background-color: #252832;
+  border-color: var(--red-main, #cf3526);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.15rem rgba(207, 53, 38, 0.3);
+}
+
+.color-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-control-color {
+  width: 3rem;
+  min-width: 3rem;
+  height: 2.35rem;
+  padding: 0.2rem;
+  cursor: pointer;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: #bdbdbd;
+  word-break: break-word;
+}
+
+.field-hint code {
+  color: #ffd166;
+}
+
+.media-preview {
+  margin-top: 0.6rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.logo-preview {
+  max-height: 80px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.bg-preview {
+  max-height: 90px;
+  max-width: 100%;
+  object-fit: cover;
+  border-radius: 0.35rem;
+}
+
+.video-preview {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 16 / 9;
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.video-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.status-banner {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.status-success {
+  background: rgba(40, 167, 69, 0.2);
+  border: 1px solid rgba(40, 167, 69, 0.6);
+  color: #d4f7dc;
+}
+
+.status-error {
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  color: #ffd6da;
+}
+
+.item-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  height: 100%;
+}
+
+.item-card .subsection-title {
+  margin-top: 0;
+}
+
+.item-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.action-bar .btn {
+  font-family: "Roboto", sans-serif;
+  font-size: 0.95rem;
+  padding: 0.5rem 1.1rem;
+}
+
+@media (max-width: 576px) {
+  .admin-wrapper {
+    padding: 1rem 0.75rem 3rem;
+  }
+
+  .admin-card {
+    padding: 1rem;
+  }
 }

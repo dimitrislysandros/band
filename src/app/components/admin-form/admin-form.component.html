@@ -1,51 +1,487 @@
-<h2>Edit Photos</h2>
+<div class="admin-wrapper container">
+  <div class="admin-header">
+    <h1 class="admin-title">Site Admin</h1>
+    <a routerLink="/" class="btn btn-outline-light admin-back-btn">Back to Site</a>
+  </div>
 
-<div class="row form-group">
-    <div class="col-md-3" *ngFor="let photo of photos; let i = index">
-        <h3>Photo {{ i + 1 }}</h3>
-        <label >URL: <input class="form-control" [(ngModel)]="photo.url" name="url{{i}}"></label>
-        <label>Mobile URL: <input class="form-control" [(ngModel)]="photo.mobUrl" name="mobUrl{{i}}"></label>
-        <label>Title: <input class="form-control" [(ngModel)]="photo.title" name="title{{i}}"></label>
-        <label>Text: <input class="form-control" [(ngModel)]="photo.text" name="text{{i}}"></label>
-        <label>Button Text: <input class="form-control" [(ngModel)]="photo.btnText" name="btnText{{i}}"></label>
-        <label>Button URL: <input  class="form-control" [(ngModel)]="photo.btnURL" name="btnURL{{i}}"></label><hr>
+  <!-- SITE SETTINGS -->
+  <section class="admin-card">
+    <div class="section-header">
+      <h2>Site Settings &amp; Theme</h2>
+      <p class="section-hint">
+        Changes preview live as you edit. Click <strong>Save Site Settings</strong> to publish them to Firestore.
+      </p>
     </div>
-</div>
-    
-<h2>Edit Gigs</h2>
-<div class="row form-group">
 
-    <div class="col-md-3" *ngFor="let gig of gigs; let j = index">
-        <h3>Gig {{ j + 1 }}</h3>
-        <label>Picture: <input class="form-control" [(ngModel)]="gig.picture" name="picture{{j}}"></label><br>
-        
-        <label>City: <input class="form-control" [(ngModel)]="gig.city" name="city{{j}}"></label><br>
-        <label>Opening Band: <input class="form-control" [(ngModel)]="gig.openningBand" name="openningBand{{j}}"></label><br>
-        <label>Date: <input class="form-control" [(ngModel)]="gig.date" name="date{{j}}" type="date"></label><br>
-        <label>Time: <input class="form-control" [(ngModel)]="gig.time" name="time{{j}}" type="time"></label><br>
-        <label>Venue: <input class="form-control" [(ngModel)]="gig.venue" name="venue{{j}}"></label><br>
-        <label>Booking URL: <input class="form-control" [(ngModel)]="gig.bookUrl" name="bookUrl{{j}}"></label><br>
-        <label>Map URL: <input class="form-control" [(ngModel)]="gig.mapUrl" name="mapUrl{{j}}"></label><br><hr>
-        <button class="btn btn-success" (click)="updateGig(gig.id, gig)">Update</button>
-        <button class="btn btn-danger" (click)="deleteGig(gig.id)">Delete</button>
+    <div
+      *ngIf="settingsMessage"
+      class="status-banner"
+      [class.status-success]="settingsMessageType === 'success'"
+      [class.status-error]="settingsMessageType === 'error'"
+    >
+      {{ settingsMessage }}
     </div>
+
+    <!-- Branding & Media -->
+    <h3 class="subsection-title">Branding &amp; Media</h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Page Title</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="siteSettings.pageTitle"
+          (ngModelChange)="onSettingsChange()"
+          name="pageTitle"
+          placeholder="Jimmy Li"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Gigs Section Heading</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="siteSettings.gigsTitle"
+          (ngModelChange)="onSettingsChange()"
+          name="gigsTitle"
+          placeholder="GIGS"
+        />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Brand Logo Image URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.brandLogoUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="brandLogoUrl"
+          placeholder="https://..."
+        />
+        <div class="media-preview" *ngIf="siteSettings.brandLogoUrl">
+          <img
+            [src]="siteSettings.brandLogoUrl"
+            alt="Logo preview"
+            class="logo-preview"
+          />
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Background Image URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.backgroundImageUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="backgroundImageUrl"
+          placeholder="https://..."
+        />
+        <div class="media-preview" *ngIf="siteSettings.backgroundImageUrl">
+          <img
+            [src]="siteSettings.backgroundImageUrl"
+            alt="Background preview"
+            class="bg-preview"
+          />
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Hero Video URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.videoUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="videoUrl"
+          placeholder="YouTube URL, youtu.be link, embed URL, or video ID"
+        />
+        <small class="field-hint">
+          Supports YouTube watch links, youtu.be short links, Shorts, embed URLs, or bare 11-char video IDs.
+          <span *ngIf="previewVideoEmbedUrl"> Resolved embed: <code>{{ previewVideoEmbedUrl }}</code></span>
+        </small>
+        <div class="video-preview" *ngIf="previewVideoSafeUrl">
+          <iframe
+            [src]="previewVideoSafeUrl"
+            frameborder="0"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colors & Overlay -->
+    <h3 class="subsection-title">Colors &amp; Overlay</h3>
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-4">
+        <label class="form-label">Primary / Accent Color</label>
+        <div class="color-input-group">
+          <input
+            type="color"
+            class="form-control form-control-color"
+            [(ngModel)]="siteSettings.primaryColor"
+            (ngModelChange)="onSettingsChange()"
+            name="primaryColorPicker"
+          />
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="siteSettings.primaryColor"
+            (ngModelChange)="onSettingsChange()"
+            name="primaryColorHex"
+            placeholder="#CF3526"
+          />
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <label class="form-label">Icon Hover Color</label>
+        <div class="color-input-group">
+          <input
+            type="color"
+            class="form-control form-control-color"
+            [(ngModel)]="siteSettings.accentHoverColor"
+            (ngModelChange)="onSettingsChange()"
+            name="accentHoverColorPicker"
+          />
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="siteSettings.accentHoverColor"
+            (ngModelChange)="onSettingsChange()"
+            name="accentHoverColorHex"
+            placeholder="#FFFFFF"
+          />
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <label class="form-label">Text Color</label>
+        <div class="color-input-group">
+          <input
+            type="color"
+            class="form-control form-control-color"
+            [(ngModel)]="siteSettings.textColor"
+            (ngModelChange)="onSettingsChange()"
+            name="textColorPicker"
+          />
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="siteSettings.textColor"
+            (ngModelChange)="onSettingsChange()"
+            name="textColorHex"
+            placeholder="#FFFFFF"
+          />
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <label class="form-label">Dark Background Color</label>
+        <div class="color-input-group">
+          <input
+            type="color"
+            class="form-control form-control-color"
+            [(ngModel)]="siteSettings.backgroundColor"
+            (ngModelChange)="onSettingsChange()"
+            name="backgroundColorPicker"
+          />
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="siteSettings.backgroundColor"
+            (ngModelChange)="onSettingsChange()"
+            name="backgroundColorHex"
+            placeholder="#1a1b20"
+          />
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <label class="form-label">Top Gradient Tint</label>
+        <div class="color-input-group">
+          <input
+            type="color"
+            class="form-control form-control-color"
+            [(ngModel)]="siteSettings.gradientTopColor"
+            (ngModelChange)="onSettingsChange()"
+            name="gradientTopColorPicker"
+          />
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="siteSettings.gradientTopColor"
+            (ngModelChange)="onSettingsChange()"
+            name="gradientTopColorHex"
+            placeholder="#cbad31"
+          />
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-6">
+        <label class="form-label">
+          Top Gradient Opacity: <strong>{{ siteSettings.gradientTopOpacity }}</strong>
+        </label>
+        <input
+          type="range"
+          class="form-range"
+          min="0"
+          max="1"
+          step="0.05"
+          [(ngModel)]="siteSettings.gradientTopOpacity"
+          (ngModelChange)="onSettingsChange()"
+          name="gradientTopOpacity"
+        />
+      </div>
+
+      <div class="col-sm-6 col-lg-6">
+        <label class="form-label">
+          Content Panel Opacity: <strong>{{ siteSettings.overlayOpacity }}</strong>
+        </label>
+        <input
+          type="range"
+          class="form-range"
+          min="0"
+          max="1"
+          step="0.05"
+          [(ngModel)]="siteSettings.overlayOpacity"
+          (ngModelChange)="onSettingsChange()"
+          name="overlayOpacity"
+        />
+      </div>
+    </div>
+
+    <!-- Links -->
+    <h3 class="subsection-title">Navigation &amp; Social Links</h3>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Vinyli URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.vinyliUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="vinyliUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Discogs URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.discogsUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="discogsUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Merch URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.merchUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="merchUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Spotify URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.spotifyUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="spotifyUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Bandcamp URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.bandcampUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="bandcampUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">YouTube URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.youtubeUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="youtubeUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Instagram URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.instagramUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="instagramUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Deezer URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.deezerUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="deezerUrl"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Apple Music URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.appleUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="appleUrl"
+        />
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button
+        type="button"
+        class="btn btn-success"
+        [disabled]="savingSettings"
+        (click)="saveSiteSettings()"
+      >
+        {{ savingSettings ? 'Saving...' : 'Save Site Settings' }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-light"
+        [disabled]="savingSettings"
+        (click)="revertSettings()"
+      >
+        Revert Changes
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-warning"
+        [disabled]="savingSettings"
+        (click)="resetToDefaults()"
+      >
+        Reset to Defaults
+      </button>
+    </div>
+  </section>
+
+  <!-- EDIT PHOTOS -->
+  <section class="admin-card">
+    <h2>Edit Photos</h2>
+    <div class="row g-3" *ngIf="photos.length; else noPhotos">
+      <div class="col-md-6 col-lg-4" *ngFor="let photo of photos; let i = index">
+        <div class="item-card">
+          <h3 class="subsection-title">Photo {{ i + 1 }}</h3>
+          <label class="form-label">URL</label>
+          <input class="form-control" [(ngModel)]="photo.url" name="url{{i}}" />
+          <label class="form-label">Mobile URL</label>
+          <input class="form-control" [(ngModel)]="photo.mobUrl" name="mobUrl{{i}}" />
+          <label class="form-label">Title</label>
+          <input class="form-control" [(ngModel)]="photo.title" name="title{{i}}" />
+          <label class="form-label">Text</label>
+          <input class="form-control" [(ngModel)]="photo.text" name="text{{i}}" />
+          <label class="form-label">Button Text</label>
+          <input class="form-control" [(ngModel)]="photo.btnText" name="btnText{{i}}" />
+          <label class="form-label">Button URL</label>
+          <input class="form-control" [(ngModel)]="photo.btnURL" name="btnURL{{i}}" />
+        </div>
+      </div>
+    </div>
+    <ng-template #noPhotos>
+      <p class="section-hint">No photos found in Firestore.</p>
+    </ng-template>
+  </section>
+
+  <!-- EDIT GIGS -->
+  <section class="admin-card">
+    <h2>Edit Gigs</h2>
+    <div class="row g-3" *ngIf="gigs.length; else noGigs">
+      <div class="col-md-6 col-lg-4" *ngFor="let gig of gigs; let j = index">
+        <div class="item-card">
+          <h3 class="subsection-title">Gig {{ j + 1 }}</h3>
+          <label class="form-label">Picture</label>
+          <input class="form-control" [(ngModel)]="gig.picture" name="picture{{j}}" />
+          <label class="form-label">City</label>
+          <input class="form-control" [(ngModel)]="gig.city" name="city{{j}}" />
+          <label class="form-label">Opening Band</label>
+          <input class="form-control" [(ngModel)]="gig.openningBand" name="openningBand{{j}}" />
+          <label class="form-label">Date</label>
+          <input class="form-control" [(ngModel)]="gig.date" name="date{{j}}" type="date" />
+          <label class="form-label">Time</label>
+          <input class="form-control" [(ngModel)]="gig.time" name="time{{j}}" type="time" />
+          <label class="form-label">Venue</label>
+          <input class="form-control" [(ngModel)]="gig.venue" name="venue{{j}}" />
+          <label class="form-label">Booking URL</label>
+          <input class="form-control" [(ngModel)]="gig.bookUrl" name="bookUrl{{j}}" />
+          <label class="form-label">Map URL</label>
+          <input class="form-control" [(ngModel)]="gig.mapUrl" name="mapUrl{{j}}" />
+          <div class="item-actions">
+            <button type="button" class="btn btn-success btn-sm" (click)="updateGig(gig.id, gig)">Update</button>
+            <button type="button" class="btn btn-danger btn-sm" (click)="deleteGig(gig.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noGigs>
+      <p class="section-hint">No gigs found in Firestore.</p>
+    </ng-template>
+  </section>
+
+  <!-- ADD NEW GIG -->
+  <section class="admin-card">
+    <h2>Add New Gig</h2>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Picture</label>
+        <input class="form-control" [(ngModel)]="newGig.picture" name="newPicture" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">City *</label>
+        <input class="form-control" [(ngModel)]="newGig.city" name="newCity" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Opening Band</label>
+        <input class="form-control" [(ngModel)]="newGig.openningBand" name="newBand" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Date *</label>
+        <input class="form-control" [(ngModel)]="newGig.date" name="newDate" type="date" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Time *</label>
+        <input class="form-control" [(ngModel)]="newGig.time" name="newTime" type="time" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Venue *</label>
+        <input class="form-control" [(ngModel)]="newGig.venue" name="newVenue" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Booking URL</label>
+        <input class="form-control" [(ngModel)]="newGig.bookUrl" name="newBookUrl" />
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <label class="form-label">Map URL *</label>
+        <input class="form-control" [(ngModel)]="newGig.mapUrl" name="newMapUrl" />
+      </div>
+    </div>
+    <div class="action-bar">
+      <button type="button" class="btn btn-primary" (click)="addGig()" [disabled]="!isNewGigValid()">
+        Add Gig
+      </button>
+      <button type="button" class="btn btn-outline-success" (click)="saveEverything()">
+        Backup Gigs &amp; Photos to Backend
+      </button>
+    </div>
+  </section>
 </div>
-
-
-<h2>Add New Gig</h2>
-<div>
-   
-  <label>Picture: <input class="form-control" [(ngModel)]="newGig.picture" name="newPicture"></label><br> 
-  <label>City: <input class="form-control" [(ngModel)]="newGig.city" name="newCity"></label><br>
-  <label>Opening Band: <input class="form-control" [(ngModel)]="newGig.openningBand" name="newBand"></label><br>
-  <label>Date: <input class="form-control" [(ngModel)]="newGig.date" name="newDate" type="date"></label><br>
-  <label>Time: <input class="form-control" [(ngModel)]="newGig.time" name="newTime" type="time"></label><br>
-  <label>Venue: <input class="form-control" [(ngModel)]="newGig.venue" name="newVenue"></label><br>
-  <label>Booking URL: <input class="form-control" [(ngModel)]="newGig.bookUrl" name="newBookUrl"></label><br>
-  <label>Map URL: <input class="form-control" [(ngModel)]="newGig.mapUrl" name="newMapUrl"></label><br>
-  <button class="btn btn-themed" (click)="addGig()" [disabled]="!isNewGigValid()">Add Gig</button>
-</div>
-
-
-<button class="btn btn-success" (click)="saveEverything()">Save Everything</button>
-

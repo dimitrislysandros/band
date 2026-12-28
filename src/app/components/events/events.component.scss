@@ -38,9 +38,9 @@ h1{
         font-size: 4vh;
         line-height: 6vh;
         // text-decoration: none;
-        color: #CF3526;
+        color: var(--red-main, #CF3526);
         :hover {
-          color: white;
+          color: var(--accent-hover, white);
         }
       }
     }
@@ -56,7 +56,7 @@ h5 {
   color: white;
 }
 h3 {
-  color: #CF3526;
+  color: var(--red-main, #CF3526);
   padding: 1rem;
   // font-family: "DELIRIUM", Courier, monospace;
   font-size: 7vh;

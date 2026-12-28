@@ -1,11 +1,11 @@
 <!-- <h1 class="">About</h1> -->
 
 
-<div class="video-container">
+<div class="video-container" *ngIf="videoUrl">
   <iframe 
   width="100%" 
   height="600" 
-  src="https://www.youtube.com/embed/CYO8QIHtjMo?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0"
+  [src]="videoUrl"
   frameborder="0"
   allow="autoplay; encrypted-media; picture-in-picture"
   allowfullscreen>

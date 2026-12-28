@@ -1,10 +1,21 @@
 import { Injectable } from '@angular/core';
-import { collection, collectionData, Firestore, addDoc, doc, updateDoc, deleteDoc } from '@angular/fire/firestore';
+import { collection, collectionData, Firestore, addDoc, doc, docData, setDoc, updateDoc, deleteDoc } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
+import { SiteSettings } from '../interfaces/site-settings';
 
 @Injectable({ providedIn: 'root' })
 export class FirestoreService {
   constructor(private firestore: Firestore) {}
+
+  getSiteSettings(): Observable<Partial<SiteSettings> | undefined> {
+    const settingsDoc = doc(this.firestore, 'settings/site');
+    return docData(settingsDoc) as Observable<Partial<SiteSettings> | undefined>;
+  }
+
+  saveSiteSettings(settings: SiteSettings): Promise<void> {
+    const settingsDoc = doc(this.firestore, 'settings/site');
+    return setDoc(settingsDoc, settings, { merge: true });
+  }
 
   getPhotos(): Observable<any[]> {
     const photosRef = collection(this.firestore, 'photos');

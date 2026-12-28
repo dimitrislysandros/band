@@ -16,7 +16,7 @@
     min-height: 10vh;
     border-radius: 3rem;
     :hover {
-      color: white;
+      color: var(--accent-hover, white);
     }
   }
   .nav-item.active a {
@@ -24,7 +24,7 @@
   }
   li {
     a {
-      color: #CF3526;
+      color: var(--red-main, #CF3526);
       font-size: 5vh;
       padding: 2vh;
       font-display: auto;
@@ -38,18 +38,27 @@
         height: 5vh;
         display: inline-block;
         vertical-align: middle;
-        object-fit: contain;
-        // Tint the black PNG icon to match #CF3526 on dark backgrounds
-        filter: brightness(0) saturate(100%) invert(25%) sepia(90%) saturate(1500%) hue-rotate(340.8deg) brightness(96%) contrast(99.6%);
+        background-color: var(--red-main, #CF3526);
+        -webkit-mask-image: url("/assets/photos/discogs-icon.png");
+        mask-image: url("/assets/photos/discogs-icon.png");
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
       }
       &:hover {
-        color: white;
+        color: var(--accent-hover, white);
+        i {
+          color: var(--accent-hover, white);
+        }
         .discogs-icon {
-          filter: brightness(0) invert(1);
+          background-color: var(--accent-hover, white);
         }
       }
       :hover {
-        color: white;
+        color: var(--accent-hover, white);
       }
     }
   }
@@ -58,7 +67,7 @@
     text-align: center;
   }
   i,img {
-    color: #CF3526;
+    color: var(--red-main, #CF3526);
   }
 }
 
@@ -72,21 +81,31 @@
       bottom:auto;
       z-index: 99999999;
       ul.navbar-custom{
-        display: inline-flex;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+        width: 100%;
+        max-width: 100%;
         padding-left: 0;
+        margin-bottom: 0;
         a {
-          color: #CF3526;
-          font-size: 4vh;
-          padding: 4vh;
+          color: var(--red-main, #CF3526);
+          font-size: clamp(1.5rem, 7vw, 2.25rem);
+          padding: 0.5rem;
           font-display: auto;
           font-family: "DELIRIUM_NEON", Courier, monospace !important;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
           img,
           .discogs-icon {
-            width: 4vh;
-            height: 4vh;
+            width: clamp(1.5rem, 7vw, 2.25rem);
+            height: clamp(1.5rem, 7vw, 2.25rem);
           }
           :hover{
-            color:white;
+            color: var(--accent-hover, white);
           }
         }
       }
