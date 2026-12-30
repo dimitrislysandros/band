@@ -1,20 +1,92 @@
 <!-- <h1 class="">About</h1> -->
 
+<a
+  *ngIf="ledMessage"
+  class="led-ticker"
+  [attr.href]="ledLinkUrl || null"
+  target="_blank"
+  rel="noopener noreferrer"
+  [attr.aria-label]="ledMessage"
+>
+  <div class="led-track">
+    <div class="led-group">
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+    </div>
+    <div class="led-group" aria-hidden="true">
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+      <span>{{ ledMessage }}</span>
+      <span class="led-sep">•</span>
+    </div>
+  </div>
+</a>
 
-<div class="video-container" *ngIf="videoUrl">
-  <iframe 
-  width="100%" 
-  height="600" 
-  [src]="videoUrl"
-  frameborder="0"
-  allow="autoplay; encrypted-media; picture-in-picture"
-  allowfullscreen>
-</iframe>
+<div class="video-container" *ngIf="videoId || fallbackVideoUrl">
+  <ng-container *ngIf="videoId; else fallbackIframe">
+    <div class="video-frame-wrapper">
+      <div #ytPlayerHost></div>
+    </div>
+    <div class="video-shield" aria-hidden="true"></div>
+    <div class="video-controls" *ngIf="playerReady">
+      <input
+        type="range"
+        class="video-progress"
+        min="0"
+        [max]="duration || 100"
+        step="0.1"
+        [value]="currentTime"
+        [style.--progress]="progressPercent + '%'"
+        aria-label="Video progress"
+        (mousedown)="onSeekStart()"
+        (touchstart)="onSeekStart()"
+        (input)="onSeekInput($event)"
+        (change)="onSeekCommit($event)"
+      />
+      <div class="video-volume-group">
+        <button
+          type="button"
+          class="video-mute-btn"
+          (click)="toggleMute()"
+          [attr.aria-label]="isMuted ? 'Unmute video' : 'Mute video'"
+        >
+          <i [class]="volumeIconClass" aria-hidden="true"></i>
+        </button>
+        <input
+          type="range"
+          class="video-volume"
+          min="0"
+          max="100"
+          step="1"
+          [value]="isMuted ? 0 : volume"
+          [style.--volume]="(isMuted ? 0 : volume) + '%'"
+          aria-label="Video volume"
+          (input)="onVolumeChange($event)"
+        />
+      </div>
+    </div>
+  </ng-container>
 
-<!-- <h1 class="banner">NEW</h1>
-<h1 class="banner">STUFF</h1>
-<h1 class="banner">LOADING</h1> -->
-
+  <ng-template #fallbackIframe>
+    <iframe
+      width="100%"
+      height="600"
+      [src]="fallbackVideoUrl"
+      frameborder="0"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </ng-template>
 </div>
 
 

@@ -112,6 +112,51 @@
       </div>
     </div>
 
+    <!-- LED Moving Banner -->
+    <h3 class="subsection-title">LED Moving Banner</h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Moving Message</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="siteSettings.ledMessage"
+          (ngModelChange)="onSettingsChange()"
+          name="ledMessage"
+          placeholder="JIMMYLIMUSIC.COM"
+        />
+        <small class="field-hint">Leave empty to hide the LED banner.</small>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Click Redirect URL</label>
+        <input
+          type="url"
+          class="form-control"
+          [(ngModel)]="siteSettings.ledLinkUrl"
+          (ngModelChange)="onSettingsChange()"
+          name="ledLinkUrl"
+          placeholder="https://jimmylimusic.com"
+        />
+        <small class="field-hint">If omitted, <code>https://</code> is added automatically when saved.</small>
+      </div>
+
+      <div class="col-12" *ngIf="siteSettings.ledMessage">
+        <div class="led-admin-preview">
+          <div class="led-admin-track">
+            <span>{{ siteSettings.ledMessage }}</span>
+            <span class="led-admin-sep">•</span>
+            <span>{{ siteSettings.ledMessage }}</span>
+            <span class="led-admin-sep">•</span>
+            <span>{{ siteSettings.ledMessage }}</span>
+            <span class="led-admin-sep">•</span>
+            <span>{{ siteSettings.ledMessage }}</span>
+            <span class="led-admin-sep">•</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Colors & Overlay -->
     <h3 class="subsection-title">Colors &amp; Overlay</h3>
     <div class="row g-3">
@@ -376,33 +421,6 @@
     </div>
   </section>
 
-  <!-- EDIT PHOTOS -->
-  <section class="admin-card">
-    <h2>Edit Photos</h2>
-    <div class="row g-3" *ngIf="photos.length; else noPhotos">
-      <div class="col-md-6 col-lg-4" *ngFor="let photo of photos; let i = index">
-        <div class="item-card">
-          <h3 class="subsection-title">Photo {{ i + 1 }}</h3>
-          <label class="form-label">URL</label>
-          <input class="form-control" [(ngModel)]="photo.url" name="url{{i}}" />
-          <label class="form-label">Mobile URL</label>
-          <input class="form-control" [(ngModel)]="photo.mobUrl" name="mobUrl{{i}}" />
-          <label class="form-label">Title</label>
-          <input class="form-control" [(ngModel)]="photo.title" name="title{{i}}" />
-          <label class="form-label">Text</label>
-          <input class="form-control" [(ngModel)]="photo.text" name="text{{i}}" />
-          <label class="form-label">Button Text</label>
-          <input class="form-control" [(ngModel)]="photo.btnText" name="btnText{{i}}" />
-          <label class="form-label">Button URL</label>
-          <input class="form-control" [(ngModel)]="photo.btnURL" name="btnURL{{i}}" />
-        </div>
-      </div>
-    </div>
-    <ng-template #noPhotos>
-      <p class="section-hint">No photos found in Firestore.</p>
-    </ng-template>
-  </section>
-
   <!-- EDIT GIGS -->
   <section class="admin-card">
     <h2>Edit Gigs</h2>
@@ -480,7 +498,7 @@
         Add Gig
       </button>
       <button type="button" class="btn btn-outline-success" (click)="saveEverything()">
-        Backup Gigs &amp; Photos to Backend
+        Backup Gigs to Backend
       </button>
     </div>
   </section>

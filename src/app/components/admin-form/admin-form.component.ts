@@ -3,7 +3,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { Gig } from 'src/app/interfaces/event';
-import { Photo } from 'src/app/interfaces/photos';
 import {
   DEFAULT_SITE_SETTINGS,
   SiteSettings,
@@ -19,7 +18,6 @@ import { environment } from 'src/environments/environment';
 })
 export class AdminFormComponent implements OnInit, OnDestroy {
   gigs: Gig[] = [];
-  photos: Photo[] = [];
   siteSettings: SiteSettings = { ...DEFAULT_SITE_SETTINGS };
   savedSettings: SiteSettings = { ...DEFAULT_SITE_SETTINGS };
   savingSettings = false;
@@ -70,9 +68,6 @@ export class AdminFormComponent implements OnInit, OnDestroy {
   getEverything() {
     this.subs.add(
       this.fireStoreService.getGigs().subscribe((data) => (this.gigs = data))
-    );
-    this.subs.add(
-      this.fireStoreService.getPhotos().subscribe((data) => (this.photos = data))
     );
   }
 
@@ -169,10 +164,6 @@ export class AdminFormComponent implements OnInit, OnDestroy {
     this.http.post(`${environment.apiUrl}/save-gigs`, this.gigs).subscribe(
       () => alert('Saved!'),
       (err) => console.error('Failed to save gigs', err)
-    );
-    this.http.post(`${environment.apiUrl}/save-photos`, this.photos).subscribe(
-      () => alert('Saved!'),
-      (err) => console.error('Failed to save photos', err)
     );
   }
 }

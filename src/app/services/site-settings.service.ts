@@ -89,6 +89,8 @@ export class SiteSettingsService {
     const normalized: SiteSettings = {
       ...this.mergeWithDefaults(settings),
       videoUrl: settings.videoUrl.trim(),
+      ledMessage: settings.ledMessage.trim(),
+      ledLinkUrl: this.normalizeExternalUrl(settings.ledLinkUrl),
       brandLogoUrl: settings.brandLogoUrl.trim(),
       backgroundImageUrl: settings.backgroundImageUrl.trim(),
     };
@@ -119,18 +121,15 @@ export class SiteSettingsService {
     };
   }
 
-  normalizeVideoEmbedUrl(rawUrl: string): string {
+  extractYouTubeVideoId(rawUrl: string): string | null {
     const input = (rawUrl || '').trim();
     if (!input) {
-      return '';
+      return null;
     }
-
-    const defaultParams =
-      'autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0';
 
     // Bare 11-character YouTube ID
     if (/^[a-zA-Z0-9_-]{11}$/.test(input)) {
-      return `https://www.youtube.com/embed/${input}?${defaultParams}`;
+      return input;
     }
 
     try {
@@ -139,33 +138,67 @@ export class SiteSettingsService {
 
       if (host === 'youtu.be') {
         const videoId = parsed.pathname.replace(/^\/+/, '').split('/')[0];
-        if (videoId) {
-          return `https://www.youtube.com/embed/${videoId}?${defaultParams}`;
-        }
+        return videoId || null;
       }
 
-      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
+      if (
+        host === 'youtube.com' ||
+        host === 'm.youtube.com' ||
+        host === 'youtube-nocookie.com'
+      ) {
         if (parsed.pathname === '/watch') {
-          const videoId = parsed.searchParams.get('v');
-          if (videoId) {
-            return `https://www.youtube.com/embed/${videoId}?${defaultParams}`;
-          }
+          return parsed.searchParams.get('v') || null;
         }
         if (parsed.pathname.startsWith('/shorts/')) {
           const videoId = parsed.pathname.replace('/shorts/', '').split('/')[0];
-          if (videoId) {
-            return `https://www.youtube.com/embed/${videoId}?${defaultParams}`;
-          }
+          return videoId || null;
         }
         if (parsed.pathname.startsWith('/embed/')) {
-          return parsed.search ? input : `${input}?${defaultParams}`;
+          const videoId = parsed.pathname.replace('/embed/', '').split('/')[0];
+          return videoId || null;
         }
       }
     } catch {
-      return input;
+      return null;
+    }
+
+    return null;
+  }
+
+  normalizeVideoEmbedUrl(rawUrl: string): string {
+    const input = (rawUrl || '').trim();
+    if (!input) {
+      return '';
+    }
+
+    const defaultParams =
+      'autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&playsinline=1';
+
+    const videoId = this.extractYouTubeVideoId(input);
+    if (videoId) {
+      try {
+        const parsed = new URL(input);
+        if (parsed.pathname.startsWith('/embed/') && parsed.search) {
+          return input;
+        }
+      } catch {
+        // Bare ID falls through to default embed URL
+      }
+      return `https://www.youtube.com/embed/${videoId}?${defaultParams}&loop=1&playlist=${videoId}`;
     }
 
     return input;
+  }
+
+  normalizeExternalUrl(rawUrl: string): string {
+    const input = (rawUrl || '').trim();
+    if (!input) {
+      return '';
+    }
+    if (/^(https?:\/\/|mailto:|tel:|#|\/)/i.test(input)) {
+      return input;
+    }
+    return `https://${input}`;
   }
 
   hexToRgba(hex: string, alpha: number): string {

@@ -4,6 +4,8 @@ export interface SiteSettings {
   brandLogoUrl: string;
   backgroundImageUrl: string;
   videoUrl: string;
+  ledMessage: string;
+  ledLinkUrl: string;
   primaryColor: string;
   accentHoverColor: string;
   textColor: string;
@@ -29,6 +31,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   backgroundImageUrl: 'https://i.imgur.com/9BjYcYX.png',
   videoUrl:
     'https://www.youtube.com/embed/CYO8QIHtjMo?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0',
+  ledMessage: 'JIMMYLIMUSIC.COM',
+  ledLinkUrl: 'https://jimmylimusic.com',
   primaryColor: '#CF3526',
   accentHoverColor: '#FFFFFF',
   textColor: '#FFFFFF',

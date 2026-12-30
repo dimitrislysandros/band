@@ -98,68 +98,171 @@ h1.banner {
   }
 }
 
+.led-ticker {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 1.5rem;
+  padding: 0.7rem 0;
+  overflow: hidden;
+  text-decoration: none;
+  background: #070709;
+  border-block: 2px solid #23242b;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1px) 0 0 / 4px 4px;
+  }
+
+  &:hover .led-track { animation-play-state: paused; }
+  &:hover .led-group span { color: var(--accent-hover, #fff); }
+}
+
+.led-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: led-scroll 22s linear infinite;
+}
+
+.led-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  span {
+    font: 700 clamp(1.1rem, 3vw, 1.75rem) "Courier New", Courier, monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--red-main, #cf3526);
+    text-shadow: 0 0 6px var(--red-main, #cf3526), 0 0 14px var(--red-main, #cf3526);
+    padding: 0 1.25rem;
+    transition: color 0.15s ease;
+  }
+
+  .led-sep { opacity: 0.7; padding: 0 0.25rem; }
+}
+
+@keyframes led-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-track { animation: none; justify-content: center; width: 100%; }
+  .led-group[aria-hidden="true"] { display: none; }
+}
+
 .video-container {
   margin-top: 2rem;
   position: relative;
   width: 100%;
   min-height: clamp(320px, 65vh, 760px);
-  padding: 3rem 1.5rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #000;
 }
 
-.video-container iframe {
+.video-frame-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.video-container iframe,
+:host ::ng-deep .video-frame-wrapper iframe {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   border: 0;
+  pointer-events: none;
 }
 
-.player-controls-background {
-  display: none;
-  z-index: 0;
+.video-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
 }
 
-@media (max-width: 1300px) {
-  .carousel {
-    max-width: 100%;
-    max-height: 100%;
-    border-radius: 3rem;
-    // border:1px white solid;
-
-    .picsum-img-wrapper img {
-      justify-content: center;
-      width: 100% !important;
-    }
-    .carousel-caption {
-      h1,
-      h2,
-      p {
-        position: relative;
-        top: 10%;
-        line-height: 1rem;
-        // left:auto;
-        font-size: 6vh !important;
-      }
-      a {
-        position: absolute;
-        font-size: 4vh !important;
-        bottom: 10px;
-        left: 0;
-        right: 20%;
-      }
-    }
-  }
+.video-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 0.75rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
-@media (max-width: 850px) {
-  
-
-  .video-player {
-  }
+.video-progress,
+.video-volume {
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  cursor: pointer;
 }
+
+.video-progress {
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(to right, var(--red-main) var(--progress, 0%), rgba(255, 255, 255, 0.3) 0);
+}
+
+.video-volume-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.video-mute-btn {
+  background: none;
+  border: 0;
+  color: var(--text-color, #fff);
+  font-size: 1.15rem;
+  padding: 0.25rem;
+  width: 1.9rem;
+  cursor: pointer;
+
+  &:hover { color: var(--red-main); }
+}
+
+.video-volume {
+  width: clamp(56px, 16vw, 96px);
+  background: linear-gradient(to right, var(--red-main) var(--volume, 0%), rgba(255, 255, 255, 0.3) 0);
+}
+
+%thumb {
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--red-main);
+  border: 2px solid #fff;
+  cursor: pointer;
+}
+
+.video-progress::-webkit-slider-thumb,
+.video-volume::-webkit-slider-thumb { @extend %thumb; }
+.video-progress::-moz-range-thumb,
+.video-volume::-moz-range-thumb { @extend %thumb; }

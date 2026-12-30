@@ -161,6 +161,60 @@
   border: 0;
 }
 
+.led-admin-preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.55rem 0;
+  background: #070709;
+  border: 1px solid #2a2c35;
+  border-radius: 0.35rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+}
+
+.led-admin-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: led-admin-scroll 18s linear infinite;
+
+  span {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--red-main, #cf3526);
+    text-shadow:
+      0 0 5px var(--red-main, #cf3526),
+      0 0 12px var(--red-main, #cf3526);
+    padding: 0 1rem;
+  }
+
+  .led-admin-sep {
+    opacity: 0.7;
+    padding: 0 0.25rem;
+  }
+}
+
+@keyframes led-admin-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 .status-banner {
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
